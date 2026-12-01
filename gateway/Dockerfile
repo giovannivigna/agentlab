@@ -14,12 +14,13 @@
 # multi-arch index of the v1.106.1 release; compose.yaml's gateway-keys pins
 # the same one. To upgrade, check the release first, then take its digest from
 # `docker buildx imagetools inspect ghcr.io/berriai/litellm:<tag>`.
-FROM ghcr.io/berriai/litellm:v1.106.1@sha256:1acf80698f7eb47021b0bf5aed01ba9e80098cf74cdb3e588515bdd48a129fa6
+FROM ghcr.io/berriai/litellm:1.112.0-rc.2@sha256:7faa1755af4ecff95b3fe544435a855d4ddcff2927295462aacfa6854a059b94
 
 # Wolfi's Postgres 17 pulls in a newer libcrypto whose package also ships
 # /etc/ssl/openssl.cnf and ca.cnf, which the image's OpenSSL 3.6 already owns.
 # --force-overwrite lets both install; Python (and so LiteLLM's TLS) keeps
 # using OpenSSL 3.6, which `make check` exercises.
+USER root
 RUN apk add --no-cache --force-overwrite postgresql-17 postgresql-17-client \
  && addgroup -S postgres \
  && adduser -S -D -H -G postgres -s /bin/sh postgres \
